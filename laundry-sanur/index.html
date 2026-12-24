@@ -497,6 +497,17 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 @keyframes omPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55)}50%{transform:scale(1.04);box-shadow:0 0 0 10px rgba(37,211,102,0)}}
 @media(prefers-reduced-motion:reduce){.om-pl{animation:none}}
 
+#galeri.pgal{padding-top:6px}
+#cara-pesan{padding-bottom:36px!important}
+#cara-pesan + .pgal,#cara-pesan + #galeri{margin-top:0}
+.hbub{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hbub video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;filter:saturate(.85)}
+.hbub.on video{opacity:.5}
+.hbub::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.25) 22%,rgba(252,248,246,.2) 78%,#fcf8f6 100%)}
+#harga .paket{position:relative;z-index:1}
+@media(max-width:700px){.hbub.on video{opacity:.42}}
+@media(prefers-reduced-motion:reduce){.hbub{display:none}}
+
 /* pulsing Most Popular badge */
 @keyframes popPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,206,90,.9)}50%{transform:scale(1.08);box-shadow:0 0 0 9px rgba(255,206,90,0)}}
 .paket-badge{animation:popPulse 1.7s ease-in-out infinite;transform-origin:center}
@@ -564,7 +575,6 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#harga" data-i18n="nav_pricing">Pricing</a></li>
-        <li><a href="#layanan" data-i18n="nav_services">Services</a></li>
         <li><a href="#cara-pesan" data-i18n="nav_how">How It Works</a></li>
         <li><a href="#area" data-i18n="nav_areas">Areas</a></li>
         <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
@@ -627,7 +637,7 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 
 
   <!-- ═══════════════ 02 · PRICING ═══════════════ -->
-  <section class="section sec-pale" id="harga">
+  <section class="section sec-pale" id="harga"><div class="hbub" id="hbub" aria-hidden="true"><video data-src="../assets/bubble.mp4" poster="../assets/bubble-poster.jpg" muted loop playsinline preload="none"></video></div>
     <div class="wrap">
       <div class="reveal in">
         <p class="eyebrow" data-i18n="pricing_eyebrow">Pricing List</p>
@@ -810,91 +820,6 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 
 
   <!-- ═══════════════ 04 · WHY DEWATA CLEAN ═══════════════ -->
-  <section class="section sec-white" id="layanan" style="border-top: 1px solid rgba(23,79,64,0.06);">
-    <div class="wrap">
-      <div class="reveal in">
-        <p class="eyebrow" data-i18n="why_eyebrow">Why Dewata Clean</p>
-        <h2 class="sec-title" data-i18n="why_title">Simple Service. Clear Process.</h2>
-        <p class="sec-desc" data-i18n="why_desc">
-          Know what is included, choose a processing time, and arrange pickup and delivery directly with our team.
-        </p>
-      </div>
-
-      <div class="cards-5">
-
-        <!-- 1. On-Demand Pickup -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="1" y="3" width="15" height="13" rx="1"></rect><path d="M16 8h4l3 3v5h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle>
-              </svg>
-            </div>
-            <div class="kcard-title"><span class="d-only" data-i18n="w1_title">On-Demand Pickup</span><span class="m-only" data-i18n="w1m_title">Pickup &amp; Delivery</span></div>
-            <div class="kcard-desc" data-i18n="w1_desc">Arrange a convenient laundry pickup through WhatsApp.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w1_tag">📲 Easy Booking</span>
-        </div>
-
-        <!-- 2. Flexible Express Services -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </div>
-            <div class="kcard-title" data-i18n="w2_title">Flexible Express Services</div>
-            <div class="kcard-desc" data-i18n="w2_desc">Choose from 2-hour, 3-hour, 6-hour, or 12-hour laundry services.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w2_tag">⏱️ 2–12 Hours</span>
-        </div>
-
-        <!-- 3. Quality Cleaning Products -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <div class="kcard-title" data-i18n="w3_title">Quality Cleaning Products</div>
-            <div class="kcard-desc" data-i18n="w3_desc">Carefully selected detergents for everyday laundry needs.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w3_tag">🌿 Selected Detergents</span>
-        </div>
-
-        <!-- 4. Careful Handling -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </div>
-            <div class="kcard-title" data-i18n="w4_title">Careful Handling</div>
-            <div class="kcard-desc" data-i18n="w4_desc">Your garments are sorted, washed, dried, and neatly folded before delivery.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w4_tag">✨ Neat Finish</span>
-        </div>
-
-        <!-- 5. Convenient Delivery -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </div>
-            <div class="kcard-title" data-i18n="w5_title">Convenient Delivery</div>
-            <div class="kcard-desc" data-i18n="w5_desc">Get your clean laundry delivered to your preferred location.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w5_tag">🚐 Doorstep Drop-off</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
 
 
   <!-- ═══════════════ 05 · HOW IT WORKS ═══════════════ -->
@@ -940,7 +865,7 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
   <section class="pgal" id="galeri" aria-label="Photo gallery">
     <div class="pgal-head"><p class="eyebrow" data-i18n="pg_e">Life in Sanur</p><h2 data-i18n="pg_t">Fresh laundry, Sanur style.</h2><p data-i18n="pg_d">A look at Sanur and the places our pickup reaches nearby.</p></div>
     <div class="pgal-row r1" style="--gs:60s"><div class="pgal-track"><figure class="pt"><img src="https://images.unsplash.com/photo-1672040177257-1f13c39e000e?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1662358279914-9e9e4efb364f?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1727785035111-379e17f63b4b?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1513121939269-0d9d0f2babc7?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1718945766969-b6bf22cf4f74?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1733281121131-6aa280eab10f?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1733281120655-8da3dc371514?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1727785035050-81b3600e40fa?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1733281121312-6bec65d3c809?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1621148998937-41b84f71826d?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1672040177257-1f13c39e000e?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1662358279914-9e9e4efb364f?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1727785035111-379e17f63b4b?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1513121939269-0d9d0f2babc7?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1718945766969-b6bf22cf4f74?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1733281121131-6aa280eab10f?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1733281120655-8da3dc371514?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1727785035050-81b3600e40fa?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1733281121312-6bec65d3c809?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1621148998937-41b84f71826d?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure></div></div>
-    <div class="pgal-row r2" style="--gs:80s"><div class="pgal-track"><figure class="pt"><img src="https://images.unsplash.com/photo-1604999333679-b86d54738315?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1699797467199-6bdf301649e8?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1450848701022-1ea59b2cab55?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1634665810235-011d663754e7?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1588610992315-5654831ceebd?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1552272492-3053fbacbf4b?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1598535746036-87d13382f6a6?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1610305401607-8745a10c75dd?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1663060097168-cfa2413582f7?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1587632467120-c79b296a5dda?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1551761429-8232f9f5955c?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1565970141239-7836886ade57?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1662950267280-0cdf5f7139b4?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1604999333679-b86d54738315?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1699797467199-6bdf301649e8?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1450848701022-1ea59b2cab55?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1634665810235-011d663754e7?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1588610992315-5654831ceebd?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1552272492-3053fbacbf4b?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1598535746036-87d13382f6a6?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1610305401607-8745a10c75dd?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1663060097168-cfa2413582f7?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1587632467120-c79b296a5dda?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1551761429-8232f9f5955c?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1565970141239-7836886ade57?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1662950267280-0cdf5f7139b4?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure></div></div>
+    <div class="pgal-row r2" style="--gs:80s"><div class="pgal-track"><figure class="pt"><img src="https://images.unsplash.com/photo-1604999333679-b86d54738315?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1699797467199-6bdf301649e8?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1450848701022-1ea59b2cab55?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1634665810235-011d663754e7?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1588610992315-5654831ceebd?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1552272492-3053fbacbf4b?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1598535746036-87d13382f6a6?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1610305401607-8745a10c75dd?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1666873536534-7b1a5a333d24?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1587632467120-c79b296a5dda?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1551761429-8232f9f5955c?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1565970141239-7836886ade57?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1662950267280-0cdf5f7139b4?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1604999333679-b86d54738315?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1699797467199-6bdf301649e8?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1450848701022-1ea59b2cab55?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1634665810235-011d663754e7?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1588610992315-5654831ceebd?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1552272492-3053fbacbf4b?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1598535746036-87d13382f6a6?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1610305401607-8745a10c75dd?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1666873536534-7b1a5a333d24?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1587632467120-c79b296a5dda?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1551761429-8232f9f5955c?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1565970141239-7836886ade57?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure><figure class="pt"><img src="https://images.unsplash.com/photo-1662950267280-0cdf5f7139b4?auto=format&fit=crop&w=320&h=400&q=60" alt="Bali" loading="lazy" aria-hidden="true" decoding="async" width="190" height="240"></figure></div></div>
     <div class="pgal-pill" aria-hidden="true"><div class="pgal-track"><span data-i18n="pgw0">Wash</span><span data-i18n="pgw1">Dry</span><span data-i18n="pgw2">Iron</span><span data-i18n="pgw3">Fold</span><span data-i18n="pgw4">Pickup</span><span data-i18n="pgw5">Delivery</span><span data-i18n="pgw0">Wash</span><span data-i18n="pgw1">Dry</span><span data-i18n="pgw2">Iron</span><span data-i18n="pgw3">Fold</span><span data-i18n="pgw4">Pickup</span><span data-i18n="pgw5">Delivery</span><span data-i18n="pgw0">Wash</span><span data-i18n="pgw1">Dry</span><span data-i18n="pgw2">Iron</span><span data-i18n="pgw3">Fold</span><span data-i18n="pgw4">Pickup</span><span data-i18n="pgw5">Delivery</span><span data-i18n="pgw0">Wash</span><span data-i18n="pgw1">Dry</span><span data-i18n="pgw2">Iron</span><span data-i18n="pgw3">Fold</span><span data-i18n="pgw4">Pickup</span><span data-i18n="pgw5">Delivery</span></div></div>
   </section>
 <section class="section sec-forest" id="area"><video class="bgv lazyv" data-src="../assets/beach.mp4" poster="../assets/beach-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -998,7 +923,6 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
           <h5 data-i18n="footer_menu">Menu</h5>
           <ul>
             <li><a href="#harga" data-i18n="nav_pricing">Pricing</a></li>
-            <li><a href="#layanan" data-i18n="nav_services">Services</a></li>
             <li><a href="#cara-pesan" data-i18n="nav_how">How It Works</a></li>
             <li><a href="#area" data-i18n="nav_areas">Areas</a></li>
             <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
@@ -1564,5 +1488,8 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
     send(selO?{o:selO,why:'area'}:det,w);};
 })();
 </script>
-</body>
+<script>(function(){var b=document.getElementById('hbub');if(!b)return;var v=b.querySelector('video');
+function go(){if(v.src)return;v.src=v.dataset.src;v.addEventListener('playing',function(){b.classList.add('on')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){});}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect();}},{rootMargin:'300px'}).observe(b);}else go();
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.src)v.play().catch(function(){});});})();</script></body>
 </html>
