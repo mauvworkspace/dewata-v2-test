@@ -444,6 +444,37 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 .test-note{font-size:12px;opacity:.7;margin-top:6px}
 .photo-credit{font-size:11px;opacity:.65;margin-top:4px}
 :root{--pri:#cf6a45;--pri-d:#a84a28;--pale:#fbe9e1}.hero:before{background:radial-gradient(60% 60% at 85% 40%,#fbe9e1cc,transparent 70%)!important}
+
+/* ── Cara Pesan: kartu video ── */
+#cara-pesan::before{display:none!important}
+.steps-row{margin-top:0!important}
+#cara-pesan .step{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(380px,40vw,500px);display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:28px 26px;border-radius:28px;background:#123!important;color:#fff;box-shadow:0 14px 34px #0003}
+#cara-pesan .step .smedia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#cara-pesan .step::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(0,0,0,.05) 25%,rgba(10,40,45,.55) 60%,rgba(8,35,40,.92) 100%)}
+#cara-pesan .step .step-circle{position:absolute;top:22px;left:22px;margin:0;width:46px;height:46px;font-size:16px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#cara-pesan .step .step-title{font-size:clamp(22px,2.3vw,30px);font-weight:700;line-height:1.15;margin-bottom:10px;color:#fff}
+#cara-pesan .step .step-desc{color:rgba(255,255,255,.88);font-size:14.5px;line-height:1.55}
+@media(max-width:900px){#cara-pesan .step{min-height:400px;padding:22px 20px;background:#123!important}}
+/* ── latar video ── */
+.bgv{position:absolute;left:0;right:0;width:100%;object-fit:cover;pointer-events:none}
+#area{position:relative;overflow:hidden}#area .bgv{top:0;bottom:0;height:100%;z-index:0;opacity:.22}#area .wrap{position:relative;z-index:1}
+#harga::before{z-index:1!important;background:linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.84) 12%,rgba(252,248,246,.84) 88%,#fff 100%)!important}
+#harga .bgv{z-index:0;top:260px;bottom:0;height:calc(100% - 260px)}#harga .wrap{z-index:2!important}
+/* ── Popup pesan ── */
+.om{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;background:rgba(20,15,40,.55);padding:16px}
+.om.on{display:flex}
+.om-box{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px;padding:24px 22px;box-shadow:0 20px 60px #0005;position:relative}
+.om-x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:28px;cursor:pointer;color:#777}
+.om h3{font-size:20px;margin-bottom:2px}.om .om-pkg{font-size:13.5px;color:var(--pri-d);font-weight:600;margin-bottom:14px}
+.om label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.om input,.om textarea,.om select{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1px solid #ddd;border-radius:12px;background:#fafafa}
+.om textarea{min-height:76px;resize:vertical}
+.om-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.om-gps{border:1px solid var(--pri);background:#fff;color:var(--pri-d);font:600 13px var(--f);padding:8px 12px;border-radius:99px;cursor:pointer}
+.om-st{font-size:12.5px;color:var(--muted)}
+.om-go{display:block;width:100%;margin-top:16px;border:0;background:var(--wa);color:#fff;font:700 16px var(--f);padding:14px;border-radius:14px;cursor:pointer}
+.om-res{margin-top:10px;font-size:13px;color:#1f6b4a;min-height:18px}
+.om-err{color:#b3261e}
 </style>
 </head>
 <body>
@@ -535,7 +566,7 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 
 
   <!-- ═══════════════ 02 · PRICING ═══════════════ -->
-  <section class="section sec-pale" id="harga">
+  <section class="section sec-pale" id="harga"><video class="bgv lazyv" data-src="../assets/drum.mp4" poster="../assets/drum-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="wrap">
       <div class="reveal in">
         <p class="eyebrow" data-i18n="pricing_eyebrow">Pricing List</p>
@@ -818,17 +849,17 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 
       <div class="steps-row">
         <div class="step reveal in">
-          <div class="step-circle">01</div>
+          <img class="smedia" src="https://images.unsplash.com/photo-1607130232670-52123ba5be5c?auto=format&fit=crop&w=1000&q=70" alt="" loading="lazy"><div class="step-circle">1</div>
           <div class="step-title" data-i18n="step1_title">Book Your Pickup</div>
           <div class="step-desc" data-i18n="step1_desc">Send us your location and preferred pickup time via WhatsApp. Our team will confirm the collection schedule and available service.</div>
         </div>
         <div class="step reveal in">
-          <div class="step-circle">02</div>
+          <video class="smedia lazyv" data-src="../assets/iron.mp4" poster="../assets/iron-poster.jpg" muted loop playsinline preload="none"></video><div class="step-circle">2</div>
           <div class="step-title" data-i18n="step2_title">We Wash Your Laundry</div>
           <div class="step-desc" data-i18n="step2_desc">Once received, your clothes are checked, sorted, washed, dried, and folded according to your selected service.</div>
         </div>
         <div class="step reveal in">
-          <div class="step-circle">03</div>
+          <video class="smedia lazyv" data-src="../assets/line.mp4" poster="../assets/line-poster.jpg" muted loop playsinline preload="none"></video><div class="step-circle">3</div>
           <div class="step-title" data-i18n="step3_title">Delivered to Your Door</div>
           <div class="step-desc" data-i18n="step3_desc">Your clean laundry is prepared for delivery. We will coordinate the delivery schedule and confirm the expected arrival time with you.</div>
         </div>
@@ -844,7 +875,7 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 
 
   <!-- ═══════════════ 06 · SERVICE AREAS ═══════════════ -->
-  <section class="section sec-forest" id="area">
+  <section class="section sec-forest" id="area"><video class="bgv lazyv" data-src="../assets/beach.mp4" poster="../assets/beach-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="wrap">
       <div class="reveal in">
         <p class="eyebrow eyebrow-lime" data-i18n="area_eyebrow">Service Areas</p>
@@ -913,7 +944,7 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
         </div>
       </div>
       <div class="footer-bottom">
-        <div class="footer-copy">© 2026 Dewata Clean. All rights reserved.<div class="test-note">Test site (dewata-v2-test). Area pages use sample text and placeholder photos.</div><div class="photo-credit">Photo: Gus Dark / Unsplash (placeholder)</div></div>
+        <div class="footer-copy">© 2026 Dewata Clean. All rights reserved.<div class="test-note">Test site (dewata-v2-test). Area pages use sample text and placeholder photos.</div><div class="photo-credit">Photo: Gus Dark / Unsplash (placeholder). Video: Pixabay</div></div>
         <div class="footer-eco"><span data-i18n="footer_bot">Tree-based detergent</span> · <b data-i18n="footer_eco">Eco-Friendly</b></div>
       </div>
     </div>
@@ -927,7 +958,20 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
     </div>
   </div>
 
-  <!-- ═══════════════ SCRIPT TRANSLATION & REVIEWS ═══════════════ -->
+  
+  <div class="om" id="om" aria-hidden="true"><div class="om-box" role="dialog" aria-modal="true">
+    <button type="button" class="om-x" id="om-x" aria-label="Close">&times;</button>
+    <h3 id="om-h">Pickup details</h3><div class="om-pkg" id="om-pkg"></div>
+    <label id="om-l1">Your name *</label><input id="om-name" autocomplete="name">
+    <label id="om-l2">Email (optional, for receipt &amp; updates)</label><input id="om-email" type="email" autocomplete="email">
+    <label id="om-l3">Hotel name / villa address *</label><input id="om-hotel">
+    <label id="om-l4">Room number / notes</label><textarea id="om-notes"></textarea>
+    <label id="om-l5">Area</label><select id="om-area"><option value="">Auto (detect from address / GPS)</option><option value="nusa-dua">Nusa Dua</option><option value="seminyak">Seminyak</option><option value="legian">Legian</option><option value="sanur">Sanur</option><option value="kuta">Kuta</option><option value="jimbaran">Jimbaran</option><option value="uluwatu">Uluwatu</option><option value="canggu">Canggu</option><option value="ubud">Ubud</option><option value="other">Other / not sure</option></select>
+    <div class="om-row"><button type="button" class="om-gps" id="om-gps">📍 Use my location</button><span class="om-st" id="om-st"></span></div>
+    <button type="button" class="om-go" id="om-go">Book on WhatsApp</button>
+    <div class="om-res" id="om-res"></div>
+  </div></div>
+<!-- ═══════════════ SCRIPT TRANSLATION & REVIEWS ═══════════════ -->
   <script>
     const translations = {
       en: {
@@ -1381,5 +1425,59 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
     })();
   </script>
 
+
+<script>
+(function(){
+  const OUTLETS=[{"slug": "nusa-dua", "name": "Nusa Dua", "wa": "6282241228112", "lat": -8.8008, "lng": 115.2326, "kw": ["nusa dua", "tanjung benoa", "benoa", "bualu", "sawangan"]}, {"slug": "seminyak", "name": "Seminyak", "wa": "6285641319920", "lat": -8.6913, "lng": 115.1682, "kw": ["seminyak", "petitenget", "kerobokan", "batu belig", "umalas"]}, {"slug": "legian", "name": "Legian", "wa": "6285641319920", "lat": -8.7046, "lng": 115.17, "kw": ["legian", "padma legian"]}, {"slug": "sanur", "name": "Sanur", "wa": "6285641319920", "lat": -8.6878, "lng": 115.262, "kw": ["sanur", "renon", "sidakarya", "padanggalak", "mertasari", "denpasar"]}, {"slug": "kuta", "name": "Kuta", "wa": "6285641319920", "lat": -8.718, "lng": 115.169, "kw": ["kuta", "tuban", "airport", "bandara", "ngurah rai"]}, {"slug": "jimbaran", "name": "Jimbaran", "wa": "6285641319920", "lat": -8.7907, "lng": 115.16, "kw": ["jimbaran", "kedonganan", "ayana"]}, {"slug": "uluwatu", "name": "Uluwatu", "wa": "6285641319920", "lat": -8.8291, "lng": 115.0849, "kw": ["uluwatu", "pecatu", "bingin", "padang padang", "ungasan", "suluban", "melasti"]}, {"slug": "canggu", "name": "Canggu", "wa": "6285641319920", "lat": -8.6478, "lng": 115.1385, "kw": ["canggu", "berawa", "pererenan", "echo beach", "batu bolong", "seseh"]}, {"slug": "ubud", "name": "Ubud", "wa": "6282241228112", "lat": -8.5069, "lng": 115.2625, "kw": ["ubud", "sayan", "penestanan", "tegallalang", "tegalalang", "mas", "sukawati", "payangan", "kedewatan", "peliatan", "lodtunduh", "nyuh kuning", "monkey forest", "campuhan"]}], CENTRAL='6285641319920', PAGE_AREA='seminyak', MAX_KM=20;
+  // lazy videos
+  const vids=document.querySelectorAll('video.lazyv');
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;}v.play().catch(()=>{});}else{v.pause();}}),{rootMargin:'200px'}):null;
+  vids.forEach(v=>io?io.observe(v):(v.src=v.dataset.src));
+  const L=()=> (typeof currentLang!=='undefined'?currentLang:'en');
+  const T={en:{h:'Pickup details',l1:'Your name *',l2:'Email (optional, for receipt & updates)',l3:'Hotel name / villa address *',l4:'Room number / notes',l5:'Area',auto:'Auto (detect from address / GPS)',other:'Other / not sure',gps:'📍 Use my location',go:'Book on WhatsApp',ph3:'e.g. Komaneka at Bisma, Ubud',ph4:'Room 302, left at reception, etc.',need:'Please fill in your name and hotel / address.',find:'Finding the nearest outlet…',gpsok:'Location found ✓',gpsno:'Location not available',to:'Sending to outlet: ',central:'main office',pkgGen:'General enquiry'},
+           id:{h:'Detail penjemputan',l1:'Nama Anda *',l2:'Email (opsional, untuk nota & update)',l3:'Nama hotel / alamat vila *',l4:'Nomor kamar / catatan',l5:'Area',auto:'Otomatis (dari alamat / GPS)',other:'Lainnya / tidak yakin',gps:'📍 Pakai lokasi saya',go:'Pesan via WhatsApp',ph3:'mis. Komaneka at Bisma, Ubud',ph4:'Kamar 302, titip di resepsionis, dll.',need:'Isi nama dan hotel / alamat dulu ya.',find:'Mencari outlet terdekat…',gpsok:'Lokasi ditemukan ✓',gpsno:'Lokasi tidak tersedia',to:'Dikirim ke outlet: ',central:'kantor pusat',pkgGen:'Tanya layanan'}};
+  const $=id=>document.getElementById(id), om=$('om');
+  let pkg='', gps=null;
+  function km(a,b,c,d){const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h));}
+  function nearest(lat,lng){let best=null,bd=1e9;OUTLETS.forEach(o=>{const d=km(lat,lng,o.lat,o.lng);if(d<bd){bd=d;best=o;}});return bd<=MAX_KM?{o:best,why:Math.round(bd*10)/10+' km'}:null;}
+  function byText(t){t=' '+t.toLowerCase()+' ';for(const o of OUTLETS){for(const k of o.kw){if(new RegExp('(^|[^a-z])'+k.replace(/ /g,'\\s+')+'([^a-z]|$)').test(t))return {o,why:'"'+k+'"'};}}return null;}
+  async function geocode(t){try{const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&viewbox=114.4,-8.05,115.75,-8.95&bounded=1&q='+encodeURIComponent(t+', Bali');const r=await fetch(u,{headers:{'Accept-Language':'en'}});const j=await r.json();if(j&&j[0])return nearest(+j[0].lat,+j[0].lon);}catch(e){}return null;}
+  function open(p){pkg=p||'';const t=T[L()];
+    $('om-h').textContent=t.h;['l1','l2','l3','l4','l5'].forEach(k=>$('om-'+k).textContent=t[k]);
+    $('om-area').options[0].textContent=t.auto;$('om-area').options[$('om-area').options.length-1].textContent=t.other;
+    $('om-gps').textContent=t.gps;$('om-go').textContent=t.go;$('om-hotel').placeholder=t.ph3;$('om-notes').placeholder=t.ph4;
+    $('om-pkg').textContent=pkg||t.pkgGen;$('om-res').textContent='';$('om-res').className='om-res';
+    if(PAGE_AREA&&!$('om-area').dataset.touched)$('om-area').value=PAGE_AREA;
+    om.classList.add('on');om.setAttribute('aria-hidden','false');setTimeout(()=>$('om-name').focus(),50);}
+  function close(){om.classList.remove('on');om.setAttribute('aria-hidden','true');}
+  $('om-x').onclick=close;om.addEventListener('click',e=>{if(e.target===om)close();});
+  $('om-area').addEventListener('change',e=>e.target.dataset.touched='1');
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  document.addEventListener('click',function(e){const a=e.target.closest('a[href*="wa.me"]');if(!a||a.closest('#om'))return;e.preventDefault();e.stopPropagation();
+    const p=a.classList.contains('pkg-order-btn')?(L()==='en'?a.dataset.pkgEn:a.dataset.pkgId):'';open(p);},true);
+  $('om-gps').onclick=function(){const t=T[L()];if(!navigator.geolocation){$('om-st').textContent=t.gpsno;return;}$('om-st').textContent='…';
+    navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lng:p.coords.longitude};$('om-st').textContent=t.gpsok;},()=>{$('om-st').textContent=t.gpsno;},{enableHighAccuracy:true,timeout:10000});};
+  $('om-go').onclick=async function(){const t=T[L()],name=$('om-name').value.trim(),hotel=$('om-hotel').value.trim();
+    if(!name||!hotel){$('om-res').textContent=t.need;$('om-res').className='om-res om-err';return;}
+    const w=window.open('','_blank');try{w&&w.document.write('<p style="font:16px sans-serif;padding:20px">Opening WhatsApp…</p>');}catch(e){}
+    $('om-res').className='om-res';$('om-res').textContent=t.find;
+    const sel=$('om-area').value;let r=null;
+    if(sel&&sel!=='other'){const o=OUTLETS.find(x=>x.slug===sel);r={o,why:'area'};}
+    if(!r&&gps)r=nearest(gps.lat,gps.lng);
+    if(!r)r=byText(hotel+' '+$('om-notes').value);
+    if(!r&&sel!=='other')r=await geocode(hotel);
+    const wa=r?r.o.wa:CENTRAL, aname=r?r.o.name:'-';
+    const en=L()==='en';
+    const lines=[(en?'Hello Dewata Clean, I would like to order':'Halo Dewata Clean, saya ingin order')+(pkg?' '+pkg:'')+'.',
+      (en?'Name: ':'Nama: ')+name,(en?'Hotel/Address: ':'Hotel/Alamat: ')+hotel];
+    if($('om-notes').value.trim())lines.push((en?'Room/Notes: ':'Kamar/Catatan: ')+$('om-notes').value.trim());
+    if($('om-email').value.trim())lines.push('Email: '+$('om-email').value.trim());
+    lines.push('Area: '+aname);
+    if(gps)lines.push((en?'Location: ':'Lokasi: ')+'https://maps.google.com/?q='+gps.lat.toFixed(6)+','+gps.lng.toFixed(6));
+    const url='https://wa.me/'+wa+'?text='+encodeURIComponent(lines.join('\n')+(typeof refTag!=='undefined'?refTag:''));
+    $('om-res').textContent=t.to+(r?r.o.name+' ('+r.why+')':t.central)+' · '+wa;
+    if(w&&!w.closed){w.location.href=url;}else{location.href=url;}};
+})();
+</script>
 </body>
 </html>
