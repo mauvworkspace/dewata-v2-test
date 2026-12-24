@@ -1,34 +1,219 @@
 {
  "default_wa": "6285641319920",
  "unsplash": {
-  "nusa-dua": ["photo-1517480448885-d5c53555ba8c", "jarrad horne"],
-  "uluwatu": ["photo-1636619306699-2d27a100605e", "Alexandra Smielova"],
-  "jimbaran": ["photo-1646361348737-af6d10fbe545", "Anisa Dila Kusumawati"],
-  "seminyak": ["photo-1554445525-07d0b1819efa", "Gus Dark"],
-  "canggu": ["photo-1565030276111-f5b87f7e61f4", "Kaspars Upmanis"],
-  "sanur": ["photo-1672040177257-1f13c39e000e", "Ryan Brayoga"],
-  "kuta": ["photo-1581164197999-99c7d65e8805", "Nabeel Hussain"],
-  "ubud": ["photo-1555400038-63f5ba517a47", "Niklas Weiss"],
-  "legian": ["photo-1726250947679-3d89963934d8", "Polina Kuzovkova"]
+  "nusa-dua": [
+   "photo-1517480448885-d5c53555ba8c",
+   "jarrad horne"
+  ],
+  "uluwatu": [
+   "photo-1636619306699-2d27a100605e",
+   "Alexandra Smielova"
+  ],
+  "jimbaran": [
+   "photo-1646361348737-af6d10fbe545",
+   "Anisa Dila Kusumawati"
+  ],
+  "seminyak": [
+   "photo-1554445525-07d0b1819efa",
+   "Gus Dark"
+  ],
+  "canggu": [
+   "photo-1565030276111-f5b87f7e61f4",
+   "Kaspars Upmanis"
+  ],
+  "sanur": [
+   "photo-1672040177257-1f13c39e000e",
+   "Ryan Brayoga"
+  ],
+  "kuta": [
+   "photo-1581164197999-99c7d65e8805",
+   "Nabeel Hussain"
+  ],
+  "ubud": [
+   "photo-1555400038-63f5ba517a47",
+   "Niklas Weiss"
+  ],
+  "legian": [
+   "photo-1726250947679-3d89963934d8",
+   "Polina Kuzovkova"
+  ],
+  "scooter": [
+   "photo-1607130232670-52123ba5be5c",
+   "Unsplash"
+  ]
  },
  "areas": [
-  {"slug":"nusa-dua","name":"Nusa Dua","pri":"#2f8794","prid":"#1f6b77","pale":"#e0f1f3","near":["Tanjung Benoa","Benoa","Jimbaran","Sanur","Kuta"],
-   "flav_en":"resorts and beachfront hotels","flav_id":"resort dan hotel tepi pantai","wa":""},
-  {"slug":"seminyak","name":"Seminyak","pri":"#cf6a45","prid":"#a84a28","pale":"#fbe9e1","near":["Petitenget","Legian","Kerobokan","Canggu","Kuta"],
-   "flav_en":"villas, boutique hotels and beach clubs","flav_id":"vila, hotel butik, dan beach club","wa":""},
-  {"slug":"legian","name":"Legian","pri":"#b27a1f","prid":"#8a5a0c","pale":"#f8eed9","near":["Kuta","Seminyak","Petitenget","Tuban","Kerobokan"],
-   "flav_en":"guesthouses, hotels and the lively beach strip","flav_id":"penginapan, hotel, dan jalur pantai yang ramai","wa":""},
-  {"slug":"sanur","name":"Sanur","pri":"#4a7fc0","prid":"#2d5c97","pale":"#e3edf9","near":["Denpasar","Renon","Sidakarya","Padanggalak","Nusa Dua"],
-   "flav_en":"long-stay villas and the calm east-coast beach","flav_id":"vila untuk menginap lama dan pantai timur yang tenang","wa":""},
-  {"slug":"kuta","name":"Kuta","pri":"#3a9777","prid":"#247258","pale":"#e1f3ec","near":["Legian","Tuban","Seminyak","Jimbaran","Sanur"],
-   "flav_en":"hostels, hotels and surf stays near the airport","flav_id":"hostel, hotel, dan penginapan surfing dekat bandara","wa":""},
-  {"slug":"jimbaran","name":"Jimbaran","pri":"#a05689","prid":"#7c3d68","pale":"#f5e6f0","near":["Nusa Dua","Ungasan","Uluwatu","Kuta","Tuban"],
-   "flav_en":"bay-side villas and hotels","flav_id":"vila dan hotel di tepi teluk","wa":""},
-  {"slug":"uluwatu","name":"Uluwatu","pri":"#4b5fa0","prid":"#33447e","pale":"#e6e9f5","near":["Pecatu","Ungasan","Bingin","Jimbaran","Nusa Dua"],
-   "flav_en":"clifftop villas and surf camps","flav_id":"vila di tebing dan surf camp","wa":""},
-  {"slug":"canggu","name":"Canggu","pri":"#6f8a22","prid":"#516a0e","pale":"#eef1d9","near":["Berawa","Pererenan","Seminyak","Kerobokan","Echo Beach"],
-   "flav_en":"surf villas, co-working stays and rice-field homes","flav_id":"vila surfing, penginapan co-working, dan rumah di tengah sawah","wa":""},
-  {"slug":"ubud","name":"Ubud","pri":"#3b8558","prid":"#27653f","pale":"#e1f1e7","near":["Sayan","Penestanan","Tegallalang","Mas","Sukawati"],
-   "flav_en":"villas, yoga retreats and homestays among the rice fields","flav_id":"vila, retret yoga, dan homestay di antara sawah","wa":"", "example":true}
+  {
+   "slug": "nusa-dua",
+   "name": "Nusa Dua",
+   "pri": "#2f8794",
+   "prid": "#1f6b77",
+   "pale": "#e0f1f3",
+   "near": [
+    "Tanjung Benoa",
+    "Benoa",
+    "Jimbaran",
+    "Sanur",
+    "Kuta"
+   ],
+   "flav_en": "resorts and beachfront hotels",
+   "flav_id": "resort dan hotel tepi pantai",
+   "wa": "6282241228112",
+   "lat": -8.8008,
+   "lng": 115.2326
+  },
+  {
+   "slug": "seminyak",
+   "name": "Seminyak",
+   "pri": "#cf6a45",
+   "prid": "#a84a28",
+   "pale": "#fbe9e1",
+   "near": [
+    "Petitenget",
+    "Legian",
+    "Kerobokan",
+    "Canggu",
+    "Kuta"
+   ],
+   "flav_en": "villas, boutique hotels and beach clubs",
+   "flav_id": "vila, hotel butik, dan beach club",
+   "wa": "",
+   "lat": -8.6913,
+   "lng": 115.1682
+  },
+  {
+   "slug": "legian",
+   "name": "Legian",
+   "pri": "#b27a1f",
+   "prid": "#8a5a0c",
+   "pale": "#f8eed9",
+   "near": [
+    "Kuta",
+    "Seminyak",
+    "Petitenget",
+    "Tuban",
+    "Kerobokan"
+   ],
+   "flav_en": "guesthouses, hotels and the lively beach strip",
+   "flav_id": "penginapan, hotel, dan jalur pantai yang ramai",
+   "wa": "",
+   "lat": -8.7046,
+   "lng": 115.17
+  },
+  {
+   "slug": "sanur",
+   "name": "Sanur",
+   "pri": "#4a7fc0",
+   "prid": "#2d5c97",
+   "pale": "#e3edf9",
+   "near": [
+    "Denpasar",
+    "Renon",
+    "Sidakarya",
+    "Padanggalak",
+    "Nusa Dua"
+   ],
+   "flav_en": "long-stay villas and the calm east-coast beach",
+   "flav_id": "vila untuk menginap lama dan pantai timur yang tenang",
+   "wa": "",
+   "lat": -8.6878,
+   "lng": 115.262
+  },
+  {
+   "slug": "kuta",
+   "name": "Kuta",
+   "pri": "#3a9777",
+   "prid": "#247258",
+   "pale": "#e1f3ec",
+   "near": [
+    "Legian",
+    "Tuban",
+    "Seminyak",
+    "Jimbaran",
+    "Sanur"
+   ],
+   "flav_en": "hostels, hotels and surf stays near the airport",
+   "flav_id": "hostel, hotel, dan penginapan surfing dekat bandara",
+   "wa": "",
+   "lat": -8.718,
+   "lng": 115.169
+  },
+  {
+   "slug": "jimbaran",
+   "name": "Jimbaran",
+   "pri": "#a05689",
+   "prid": "#7c3d68",
+   "pale": "#f5e6f0",
+   "near": [
+    "Nusa Dua",
+    "Ungasan",
+    "Uluwatu",
+    "Kuta",
+    "Tuban"
+   ],
+   "flav_en": "bay-side villas and hotels",
+   "flav_id": "vila dan hotel di tepi teluk",
+   "wa": "",
+   "lat": -8.7907,
+   "lng": 115.16
+  },
+  {
+   "slug": "uluwatu",
+   "name": "Uluwatu",
+   "pri": "#4b5fa0",
+   "prid": "#33447e",
+   "pale": "#e6e9f5",
+   "near": [
+    "Pecatu",
+    "Ungasan",
+    "Bingin",
+    "Jimbaran",
+    "Nusa Dua"
+   ],
+   "flav_en": "clifftop villas and surf camps",
+   "flav_id": "vila di tebing dan surf camp",
+   "wa": "",
+   "lat": -8.8291,
+   "lng": 115.0849
+  },
+  {
+   "slug": "canggu",
+   "name": "Canggu",
+   "pri": "#6f8a22",
+   "prid": "#516a0e",
+   "pale": "#eef1d9",
+   "near": [
+    "Berawa",
+    "Pererenan",
+    "Seminyak",
+    "Kerobokan",
+    "Echo Beach"
+   ],
+   "flav_en": "surf villas, co-working stays and rice-field homes",
+   "flav_id": "vila surfing, penginapan co-working, dan rumah di tengah sawah",
+   "wa": "",
+   "lat": -8.6478,
+   "lng": 115.1385
+  },
+  {
+   "slug": "ubud",
+   "name": "Ubud",
+   "pri": "#3b8558",
+   "prid": "#27653f",
+   "pale": "#e1f1e7",
+   "near": [
+    "Sayan",
+    "Penestanan",
+    "Tegallalang",
+    "Mas",
+    "Sukawati"
+   ],
+   "flav_en": "villas, yoga retreats and homestays among the rice fields",
+   "flav_id": "vila, retret yoga, dan homestay di antara sawah",
+   "wa": "6282241228112",
+   "example": true,
+   "lat": -8.5069,
+   "lng": 115.2625
+  }
  ]
 }
