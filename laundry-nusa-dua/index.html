@@ -501,11 +501,11 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 #cara-pesan{padding-bottom:36px!important}
 #cara-pesan + .pgal,#cara-pesan + #galeri{margin-top:0}
 .hbub{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.hbub video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;filter:saturate(.85)}
-.hbub.on video{opacity:.5}
+.hbub video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;filter:blur(4px) saturate(.75);transform:scale(1.05)}
+.hbub.on video{opacity:.3}
 .hbub::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.25) 22%,rgba(252,248,246,.2) 78%,#fcf8f6 100%)}
 #harga .paket{position:relative;z-index:1}
-@media(max-width:700px){.hbub.on video{opacity:.42}}
+@media(max-width:700px){.hbub video{filter:blur(3px) saturate(.75)}}
 @media(prefers-reduced-motion:reduce){.hbub{display:none}}
 
 /* pulsing Most Popular badge */
