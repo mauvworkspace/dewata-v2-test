@@ -496,6 +496,17 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 @keyframes omPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55)}50%{transform:scale(1.04);box-shadow:0 0 0 10px rgba(37,211,102,0)}}
 @media(prefers-reduced-motion:reduce){.om-pl{animation:none}}
 
+#galeri.pgal{padding-top:6px}
+#cara-pesan{padding-bottom:36px!important}
+#cara-pesan + .pgal,#cara-pesan + #galeri{margin-top:0}
+.hbub{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hbub video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;filter:saturate(.85)}
+.hbub.on video{opacity:.5}
+.hbub::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.25) 22%,rgba(252,248,246,.2) 78%,#fcf8f6 100%)}
+#harga .paket{position:relative;z-index:1}
+@media(max-width:700px){.hbub.on video{opacity:.42}}
+@media(prefers-reduced-motion:reduce){.hbub{display:none}}
+
 /* pulsing Most Popular badge */
 @keyframes popPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,206,90,.9)}50%{transform:scale(1.08);box-shadow:0 0 0 9px rgba(255,206,90,0)}}
 .paket-badge{animation:popPulse 1.7s ease-in-out infinite;transform-origin:center}
@@ -563,7 +574,6 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#harga" data-i18n="nav_pricing">Pricing</a></li>
-        <li><a href="#layanan" data-i18n="nav_services">Services</a></li>
         <li><a href="#cara-pesan" data-i18n="nav_how">How It Works</a></li>
         <li><a href="#area" data-i18n="nav_areas">Areas</a></li>
         <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
@@ -626,7 +636,7 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 
 
   <!-- ═══════════════ 02 · PRICING ═══════════════ -->
-  <section class="section sec-pale" id="harga">
+  <section class="section sec-pale" id="harga"><div class="hbub" id="hbub" aria-hidden="true"><video data-src="assets/bubble.mp4" poster="assets/bubble-poster.jpg" muted loop playsinline preload="none"></video></div>
     <div class="wrap">
       <div class="reveal in">
         <p class="eyebrow" data-i18n="pricing_eyebrow">Pricing List</p>
@@ -809,91 +819,6 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 
 
   <!-- ═══════════════ 04 · WHY DEWATA CLEAN ═══════════════ -->
-  <section class="section sec-white" id="layanan" style="border-top: 1px solid rgba(23,79,64,0.06);">
-    <div class="wrap">
-      <div class="reveal in">
-        <p class="eyebrow" data-i18n="why_eyebrow">Why Dewata Clean</p>
-        <h2 class="sec-title" data-i18n="why_title">Simple Service. Clear Process.</h2>
-        <p class="sec-desc" data-i18n="why_desc">
-          Know what is included, choose a processing time, and arrange pickup and delivery directly with our team.
-        </p>
-      </div>
-
-      <div class="cards-5">
-
-        <!-- 1. On-Demand Pickup -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="1" y="3" width="15" height="13" rx="1"></rect><path d="M16 8h4l3 3v5h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle>
-              </svg>
-            </div>
-            <div class="kcard-title"><span class="d-only" data-i18n="w1_title">On-Demand Pickup</span><span class="m-only" data-i18n="w1m_title">Pickup &amp; Delivery</span></div>
-            <div class="kcard-desc" data-i18n="w1_desc">Arrange a convenient laundry pickup through WhatsApp.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w1_tag">📲 Easy Booking</span>
-        </div>
-
-        <!-- 2. Flexible Express Services -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </div>
-            <div class="kcard-title" data-i18n="w2_title">Flexible Express Services</div>
-            <div class="kcard-desc" data-i18n="w2_desc">Choose from 2-hour, 3-hour, 6-hour, or 12-hour laundry services.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w2_tag">⏱️ 2–12 Hours</span>
-        </div>
-
-        <!-- 3. Quality Cleaning Products -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <div class="kcard-title" data-i18n="w3_title">Quality Cleaning Products</div>
-            <div class="kcard-desc" data-i18n="w3_desc">Carefully selected detergents for everyday laundry needs.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w3_tag">🌿 Selected Detergents</span>
-        </div>
-
-        <!-- 4. Careful Handling -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </div>
-            <div class="kcard-title" data-i18n="w4_title">Careful Handling</div>
-            <div class="kcard-desc" data-i18n="w4_desc">Your garments are sorted, washed, dried, and neatly folded before delivery.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w4_tag">✨ Neat Finish</span>
-        </div>
-
-        <!-- 5. Convenient Delivery -->
-        <div class="kcard reveal in">
-          <div>
-            <div class="kcard-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </div>
-            <div class="kcard-title" data-i18n="w5_title">Convenient Delivery</div>
-            <div class="kcard-desc" data-i18n="w5_desc">Get your clean laundry delivered to your preferred location.</div>
-          </div>
-          <span class="kcard-tag" data-i18n="w5_tag">🚐 Doorstep Drop-off</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
 
 
   <!-- ═══════════════ 05 · HOW IT WORKS ═══════════════ -->
@@ -997,7 +922,6 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
           <h5 data-i18n="footer_menu">Menu</h5>
           <ul>
             <li><a href="#harga" data-i18n="nav_pricing">Pricing</a></li>
-            <li><a href="#layanan" data-i18n="nav_services">Services</a></li>
             <li><a href="#cara-pesan" data-i18n="nav_how">How It Works</a></li>
             <li><a href="#area" data-i18n="nav_areas">Areas</a></li>
             <li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
@@ -1563,5 +1487,8 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
     send(selO?{o:selO,why:'area'}:det,w);};
 })();
 </script>
-</body>
+<script>(function(){var b=document.getElementById('hbub');if(!b)return;var v=b.querySelector('video');
+function go(){if(v.src)return;v.src=v.dataset.src;v.addEventListener('playing',function(){b.classList.add('on')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){});}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect();}},{rootMargin:'300px'}).observe(b);}else go();
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.src)v.play().catch(function(){});});})();</script></body>
 </html>
