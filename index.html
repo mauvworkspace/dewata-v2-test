@@ -457,8 +457,7 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 /* ── latar video ── */
 .bgv{position:absolute;left:0;right:0;width:100%;object-fit:cover;pointer-events:none}
 #area{position:relative;overflow:hidden}#area .bgv{top:0;bottom:0;height:100%;z-index:0;opacity:.22}#area .wrap{position:relative;z-index:1}
-#harga::before{z-index:1!important;background:linear-gradient(to bottom,#fcf8f6 0%,rgba(252,248,246,.84) 12%,rgba(252,248,246,.84) 88%,#fff 100%)!important}
-#harga .bgv{z-index:0;top:260px;bottom:0;height:calc(100% - 260px)}#harga .wrap{z-index:2!important}
+#harga::before{display:none!important}
 /* ── Popup pesan ── */
 .om{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;background:rgba(20,15,40,.55);padding:16px}
 .om.on{display:flex}
@@ -466,7 +465,8 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 .om-x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:28px;cursor:pointer;color:#777}
 .om h3{font-size:20px;margin-bottom:2px}.om .om-pkg{font-size:13.5px;color:var(--pri-d);font-weight:600;margin-bottom:14px}
 .om label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
-.om input,.om textarea,.om select{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1px solid #ddd;border-radius:12px;background:#fafafa}
+.om input::placeholder,.om textarea::placeholder{color:#9a95ad;text-transform:none}
+.om input,.om textarea,.om select{margin-top:10px;width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1px solid #ddd;border-radius:12px;background:#fafafa}
 .om textarea{min-height:76px;resize:vertical}
 .om-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .om-gps{border:1px solid var(--pri);background:#fff;color:var(--pri-d);font:600 13px var(--f);padding:8px 12px;border-radius:99px;cursor:pointer}
@@ -565,7 +565,7 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
 
 
   <!-- ═══════════════ 02 · PRICING ═══════════════ -->
-  <section class="section sec-pale" id="harga"><video class="bgv lazyv" data-src="assets/drum.mp4" poster="assets/drum-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <section class="section sec-pale" id="harga">
     <div class="wrap">
       <div class="reveal in">
         <p class="eyebrow" data-i18n="pricing_eyebrow">Pricing List</p>
@@ -961,11 +961,11 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
   <div class="om" id="om" aria-hidden="true"><div class="om-box" role="dialog" aria-modal="true">
     <button type="button" class="om-x" id="om-x" aria-label="Close">&times;</button>
     <h3 id="om-h">Pickup details</h3><div class="om-pkg" id="om-pkg"></div>
-    <label id="om-l1">Your name *</label><input id="om-name" autocomplete="name">
-    <label id="om-l2">Email (optional, for receipt &amp; updates)</label><input id="om-email" type="email" autocomplete="email">
-    <label id="om-l3">Hotel name / villa address *</label><input id="om-hotel">
-    <label id="om-l4">Room number / notes</label><textarea id="om-notes"></textarea>
-    <label id="om-l5">Area</label><select id="om-area"><option value="">Auto (detect from address / GPS)</option><option value="nusa-dua">Nusa Dua</option><option value="seminyak">Seminyak</option><option value="legian">Legian</option><option value="sanur">Sanur</option><option value="kuta">Kuta</option><option value="jimbaran">Jimbaran</option><option value="uluwatu">Uluwatu</option><option value="canggu">Canggu</option><option value="ubud">Ubud</option><option value="other">Other / not sure</option></select>
+<input id="om-name" autocomplete="name">
+<input id="om-email" type="email" autocomplete="email">
+<input id="om-hotel">
+<textarea id="om-notes"></textarea>
+<select id="om-area"><option value="">Area: not sure / detect automatically</option><option value="nusa-dua">Nusa Dua</option><option value="seminyak">Seminyak</option><option value="legian">Legian</option><option value="sanur">Sanur</option><option value="kuta">Kuta</option><option value="jimbaran">Jimbaran</option><option value="uluwatu">Uluwatu</option><option value="canggu">Canggu</option><option value="ubud">Ubud</option></select>
     <div class="om-row"><button type="button" class="om-gps" id="om-gps">📍 Use my location</button><span class="om-st" id="om-st"></span></div>
     <button type="button" class="om-go" id="om-go">Book on WhatsApp</button>
     <div class="om-res" id="om-res"></div>
@@ -1433,8 +1433,8 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
   const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;}v.play().catch(()=>{});}else{v.pause();}}),{rootMargin:'200px'}):null;
   vids.forEach(v=>io?io.observe(v):(v.src=v.dataset.src));
   const L=()=> (typeof currentLang!=='undefined'?currentLang:'en');
-  const T={en:{h:'Pickup details',l1:'Your name *',l2:'Email (optional, for receipt & updates)',l3:'Hotel name / villa address *',l4:'Room number / notes',l5:'Area',auto:'Auto (detect from address / GPS)',other:'Other / not sure',gps:'📍 Use my location',go:'Book on WhatsApp',ph3:'e.g. Komaneka at Bisma, Ubud',ph4:'Room 302, left at reception, etc.',need:'Please fill in your name and hotel / address.',find:'Finding the nearest outlet…',gpsok:'Location found ✓',gpsno:'Location not available',to:'Sending to outlet: ',central:'main office',pkgGen:'General enquiry'},
-           id:{h:'Detail penjemputan',l1:'Nama Anda *',l2:'Email (opsional, untuk nota & update)',l3:'Nama hotel / alamat vila *',l4:'Nomor kamar / catatan',l5:'Area',auto:'Otomatis (dari alamat / GPS)',other:'Lainnya / tidak yakin',gps:'📍 Pakai lokasi saya',go:'Pesan via WhatsApp',ph3:'mis. Komaneka at Bisma, Ubud',ph4:'Kamar 302, titip di resepsionis, dll.',need:'Isi nama dan hotel / alamat dulu ya.',find:'Mencari outlet terdekat…',gpsok:'Lokasi ditemukan ✓',gpsno:'Lokasi tidak tersedia',to:'Dikirim ke outlet: ',central:'kantor pusat',pkgGen:'Tanya layanan'}};
+  const T={en:{h:'Pickup details',l1:'Your name *',l2:'Email (optional, for receipt & updates)',l3:'Hotel name / villa address *',l4:'Room number / notes',l5:'Area',auto:'Area: not sure / detect automatically',other:'Other / not sure',gps:'📍 Use my location',go:'Book on WhatsApp',ph3:'e.g. Komaneka at Bisma',ph4:'Room 302, left at reception, etc.',need:'Please fill in your name and hotel / address.',find:'Finding the nearest outlet…',gpsok:'Location found ✓',gpsno:'Location not available',to:'Sending to outlet: ',central:'main office',pkgGen:'General enquiry'},
+           id:{h:'Detail penjemputan',l1:'Nama Anda *',l2:'Email (opsional, untuk nota & update)',l3:'Nama hotel / alamat vila *',l4:'Nomor kamar / catatan',l5:'Area',auto:'Area: tidak yakin / deteksi otomatis',other:'Lainnya / tidak yakin',gps:'📍 Pakai lokasi saya',go:'Pesan via WhatsApp',ph3:'mis. Komaneka at Bisma',ph4:'Kamar 302, titip di resepsionis, dll.',need:'Isi nama dan hotel / alamat dulu ya.',find:'Mencari outlet terdekat…',gpsok:'Lokasi ditemukan ✓',gpsno:'Lokasi tidak tersedia',to:'Dikirim ke outlet: ',central:'kantor pusat',pkgGen:'Tanya layanan'}};
   const $=id=>document.getElementById(id), om=$('om');
   let pkg='', gps=null;
   function km(a,b,c,d){const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h));}
@@ -1442,9 +1442,9 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
   function byText(t){t=' '+t.toLowerCase()+' ';for(const o of OUTLETS){for(const k of o.kw){if(new RegExp('(^|[^a-z])'+k.replace(/ /g,'\\s+')+'([^a-z]|$)').test(t))return {o,why:'"'+k+'"'};}}return null;}
   async function geocode(t){try{const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&viewbox=114.4,-8.05,115.75,-8.95&bounded=1&q='+encodeURIComponent(t+', Bali');const r=await fetch(u,{headers:{'Accept-Language':'en'}});const j=await r.json();if(j&&j[0])return nearest(+j[0].lat,+j[0].lon);}catch(e){}return null;}
   function open(p){pkg=p||'';const t=T[L()];
-    $('om-h').textContent=t.h;['l1','l2','l3','l4','l5'].forEach(k=>$('om-'+k).textContent=t[k]);
-    $('om-area').options[0].textContent=t.auto;$('om-area').options[$('om-area').options.length-1].textContent=t.other;
-    $('om-gps').textContent=t.gps;$('om-go').textContent=t.go;$('om-hotel').placeholder=t.ph3;$('om-notes').placeholder=t.ph4;
+    $('om-h').textContent=t.h;$('om-name').placeholder=t.l1;$('om-email').placeholder=t.l2;
+    $('om-area').options[0].textContent=t.auto;
+    $('om-gps').textContent=t.gps;$('om-go').textContent=t.go;$('om-hotel').placeholder=t.l3+' – '+t.ph3;$('om-notes').placeholder=t.l4+': '+t.ph4;
     $('om-pkg').textContent=pkg||t.pkgGen;$('om-res').textContent='';$('om-res').className='om-res';
     if(PAGE_AREA&&!$('om-area').dataset.touched)$('om-area').value=PAGE_AREA;
     om.classList.add('on');om.setAttribute('aria-hidden','false');setTimeout(()=>$('om-name').focus(),50);}
@@ -1461,10 +1461,10 @@ html:not([lang=id]) .l-id{display:none}html[lang=id] .l-en{display:none}
     const w=window.open('','_blank');try{w&&w.document.write('<p style="font:16px sans-serif;padding:20px">Opening WhatsApp…</p>');}catch(e){}
     $('om-res').className='om-res';$('om-res').textContent=t.find;
     const sel=$('om-area').value;let r=null;
-    if(sel&&sel!=='other'){const o=OUTLETS.find(x=>x.slug===sel);r={o,why:'area'};}
+    if(sel){const o=OUTLETS.find(x=>x.slug===sel);r={o,why:'area'};}
     if(!r&&gps)r=nearest(gps.lat,gps.lng);
     if(!r)r=byText(hotel+' '+$('om-notes').value);
-    if(!r&&sel!=='other')r=await geocode(hotel);
+    if(!r)r=await geocode(hotel);
     const wa=r?r.o.wa:CENTRAL, aname=r?r.o.name:'-';
     const en=L()==='en';
     const lines=[(en?'Hello Dewata Clean, I would like to order':'Halo Dewata Clean, saya ingin order')+(pkg?' '+pkg:'')+'.',
